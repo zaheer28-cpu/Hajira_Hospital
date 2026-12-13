@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Phone, Calendar, ArrowRight, Mail, MessageCircle } from "lucide-react";
 import { AnimateOnScroll } from "@/components/AnimateOnScroll";
-import { HOSPITAL_INFO } from "@/data/hospitalData";
+import { HOSPITAL_INFO, DEPARTMENTS, DOCTORS, LAB_TEST_CATEGORIES } from "@/data/hospitalData";
 
 interface NextStepBookingProps {
   onOpenBookingModal: (departmentId?: string) => void;
@@ -122,14 +122,28 @@ export function NextStepBooking({ onOpenBookingModal }: NextStepBookingProps) {
                         onChange={(e) => setSelectedService(e.target.value)}
                         className="w-full appearance-none bg-[#FAF8F5] border border-[#DCD5C8] rounded-xl px-4 py-3.5 text-sm text-[#18231E] focus:outline-hidden focus:ring-2 focus:ring-[#1C382B] transition-all cursor-pointer font-medium group-hover:border-[#1C382B]/60"
                       >
-                        <option value="gynaecology">Gynaecology & Obstetrics (Consultant Obstetrician & Gynaecologist)</option>
-                        <option value="ent-surgery">ENT & Head/Neck Surgery (Prof. Dr. Shafkat Ah. Lone)</option>
-                        <option value="general-surgery">General & Laparoscopic Surgery (Dr. Shakeeb / Dr. Lubna / Dr. Aabid)</option>
-                        <option value="cardiology">Cardiology & Heart Care (Dr. Mustafa Bashir)</option>
-                        <option value="paediatrics">Paediatrics & Child Health (Prof. Dr. Suhail Ahmad)</option>
-                        <option value="orthopaedics">Orthopaedics & Joint Care (Dr. Azhar)</option>
-                        <option value="pulmonology">Chest & Respiratory Medicine (Dr. Shahid Majid)</option>
-                        <option value="general-medicine">Internal & General Medicine (Dr. Javid Monga)</option>
+                        <optgroup label="Clinical & Surgical Specialties">
+                          {DEPARTMENTS.map((dept) => {
+                            const deptDoctors = DOCTORS.filter((d) => d.departmentId === dept.id);
+                            const docLabel =
+                              deptDoctors.length > 0
+                                ? ` (${deptDoctors.map((d) => d.name).join(" / ")})`
+                                : "";
+                            return (
+                              <option key={dept.id} value={dept.id}>
+                                {dept.title}
+                                {docLabel}
+                              </option>
+                            );
+                          })}
+                        </optgroup>
+                        <optgroup label="Lab Tests & Diagnostics">
+                          {LAB_TEST_CATEGORIES.map((lab) => (
+                            <option key={lab.id} value={lab.id}>
+                              Lab Tests · {lab.title}
+                            </option>
+                          ))}
+                        </optgroup>
                         <option value="general-consult">Help choosing the right specialist</option>
                       </select>
                       <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-[#66776F] group-hover:text-[#1C382B] transition-colors">

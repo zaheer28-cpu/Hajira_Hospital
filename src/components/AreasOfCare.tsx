@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Microscope,
   HeartPulse,
+  Ambulance,
   ArrowUpRight,
   Check,
   Calendar,
@@ -44,6 +45,8 @@ export function AreasOfCare({
         return <Microscope className="w-5 h-5 text-[#1C382B]" />;
       case "HeartPulse":
         return <HeartPulse className="w-5 h-5 text-[#1C382B]" />;
+      case "Ambulance":
+        return <Ambulance className="w-5 h-5 text-[#1C382B]" />;
       default:
         return <Stethoscope className="w-5 h-5 text-[#1C382B]" />;
     }
@@ -75,7 +78,7 @@ export function AreasOfCare({
           </div>
         </AnimateOnScroll>
 
-        {/* 6 Specialty Cards Grid with Spotlight and Staggered Delays */}
+        {/* Specialty Cards Grid with Spotlight and Staggered Delays */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           {DEPARTMENTS.map((dept, idx) => {
             const isSelected = selectedDepartmentId === dept.id;

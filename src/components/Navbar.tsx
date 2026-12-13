@@ -15,9 +15,13 @@ import {
   ShieldCheck,
   Microscope,
   HeartHandshake,
+  Ambulance,
+  FlaskConical,
+  Ear,
+  Speech,
 } from "lucide-react";
 import { HajiraLogo } from "@/components/HajiraLogo";
-import { DEPARTMENTS } from "@/data/hospitalData";
+import { DEPARTMENTS, LAB_TEST_CATEGORIES } from "@/data/hospitalData";
 
 interface NavbarProps {
   onOpenBookingModal: (departmentId?: string, doctorId?: string) => void;
@@ -79,6 +83,7 @@ export function Navbar({ onOpenBookingModal, onSelectDepartment }: NavbarProps) 
 
   const navLinks = [
     { label: "Our care", href: "#care" },
+    { label: "Lab tests", href: "#lab-tests" },
     { label: "About Hajira", href: "#about" },
     { label: "Our doctors", href: "#doctors" },
     { label: "Patient guide", href: "#guide" },
@@ -86,7 +91,8 @@ export function Navbar({ onOpenBookingModal, onSelectDepartment }: NavbarProps) 
   ];
 
   const hospitalSections = [
-    { title: "Our Areas of Care", desc: "8 specialized departments", targetId: "care" },
+    { title: "Our Areas of Care", desc: `${DEPARTMENTS.length} specialized departments`, targetId: "care" },
+    { title: "Lab Tests & Diagnostics", desc: "Audiology & Speech Therapy", targetId: "lab-tests" },
     { title: "Senior Medical Faculty", desc: "Consultants & GMC Professors", targetId: "doctors" },
     { title: "Patient Checklist", desc: "What to bring & 14-day policy", targetId: "guide" },
     { title: "About Hajira", desc: "Philosophy & clinical leadership", targetId: "about" },
@@ -132,6 +138,8 @@ export function Navbar({ onOpenBookingModal, onSelectDepartment }: NavbarProps) 
         return <Microscope className="w-4 h-4 text-[#1C382B]" />;
       case "HeartHandshake":
         return <HeartHandshake className="w-4 h-4 text-[#1C382B]" />;
+      case "Ambulance":
+        return <Ambulance className="w-4 h-4 text-[#1C382B]" />;
       default:
         return <Stethoscope className="w-4 h-4 text-[#1C382B]" />;
     }
@@ -162,7 +170,7 @@ export function Navbar({ onOpenBookingModal, onSelectDepartment }: NavbarProps) 
         </a>
 
         {/* Desktop Navigation with Animated Underlines and Dropdown */}
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-6">
           {/* Quick Jump Dropdown Menu */}
           <div className="relative" ref={dropdownRef}>
             <button
@@ -188,11 +196,11 @@ export function Navbar({ onOpenBookingModal, onSelectDepartment }: NavbarProps) 
             {dropdownOpen && (
               <div className="absolute top-full left-0 mt-2.5 w-[640px] bg-white border border-[#E3DDD2] rounded-3xl shadow-2xl p-6 z-50 animate-in fade-in zoom-in-95 duration-200">
                 <div className="grid grid-cols-12 gap-6">
-                  {/* Left Column: 8 Departments */}
+                  {/* Left Column: Departments */}
                   <div className="col-span-7 border-r border-[#ECE7DE] pr-5">
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-[10px] uppercase tracking-wider font-semibold text-[#63746C]">
-                        Specialized Departments (8)
+                        Specialized Departments ({DEPARTMENTS.length})
                       </span>
                       <span className="text-[10px] text-[#86958E]">Click to jump</span>
                     </div>
@@ -220,6 +228,44 @@ export function Navbar({ onOpenBookingModal, onSelectDepartment }: NavbarProps) 
                           <ArrowRight className="w-3.5 h-3.5 text-[#A5B3AB] group-hover:text-[#1C382B] group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
                         </button>
                       ))}
+                    </div>
+
+                    {/* Lab Tests Quick Group inside Dropdown */}
+                    <div className="mt-3 pt-3 border-t border-[#ECE7DE]">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-[10px] uppercase tracking-wider font-semibold text-[#1C382B] flex items-center gap-1">
+                          <FlaskConical className="w-3 h-3" />
+                          <span>Lab Tests &amp; Diagnostics</span>
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-1 gap-1">
+                        {LAB_TEST_CATEGORIES.map((lab) => (
+                          <button
+                            key={lab.id}
+                            onClick={() => handleJumpToSection(lab.id)}
+                            className="flex items-center justify-between p-2 rounded-xl hover:bg-[#F4F7F4] text-left transition-colors group cursor-pointer"
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <div className="w-7 h-7 rounded-lg bg-[#FAF8F5] border border-[#E4DFD5] flex items-center justify-center shrink-0 group-hover:bg-[#EAEFEA] transition-all">
+                                {lab.iconName === "Ear" ? (
+                                  <Ear className="w-4 h-4 text-[#1C382B]" />
+                                ) : (
+                                  <Speech className="w-4 h-4 text-[#1C382B]" />
+                                )}
+                              </div>
+                              <div>
+                                <p className="text-xs font-semibold text-[#18231E] group-hover:text-[#1C382B] leading-tight">
+                                  {lab.title}
+                                </p>
+                                <p className="text-[10px] text-[#718279] line-clamp-1">
+                                  {lab.tests.length} diagnostic &amp; therapy services
+                                </p>
+                              </div>
+                            </div>
+                            <ArrowRight className="w-3.5 h-3.5 text-[#A5B3AB] group-hover:text-[#1C382B] group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
@@ -335,6 +381,14 @@ export function Navbar({ onOpenBookingModal, onSelectDepartment }: NavbarProps) 
                   {DEPARTMENTS.map((dept) => (
                     <option key={dept.id} value={`dept-${dept.id}`}>
                       {dept.title}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="🔬 Lab Tests &amp; Diagnostics">
+                  <option value="lab-tests">All Lab Tests &amp; Diagnostics</option>
+                  {LAB_TEST_CATEGORIES.map((lab) => (
+                    <option key={lab.id} value={lab.id}>
+                      Lab · {lab.title}
                     </option>
                   ))}
                 </optgroup>
