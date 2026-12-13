@@ -6,6 +6,7 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { MomentsThatMatter } from "@/components/MomentsThatMatter";
 import { AreasOfCare } from "@/components/AreasOfCare";
+import { LabTests } from "@/components/LabTests";
 import { PatientResources } from "@/components/PatientResources";
 import { AboutHajira } from "@/components/AboutHajira";
 import { OurDoctors } from "@/components/OurDoctors";
@@ -24,6 +25,7 @@ export default function HomePage() {
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [bookingDepartmentId, setBookingDepartmentId] = useState<string | null>(null);
   const [bookingDoctorId, setBookingDoctorId] = useState<string | null>(null);
+  const [bookingNotes, setBookingNotes] = useState<string | null>(null);
 
   // Selected doctor modal
   const [selectedDoctorForBio, setSelectedDoctorForBio] = useState<Doctor | null>(null);
@@ -34,9 +36,14 @@ export default function HomePage() {
   // Patient checklist modal
   const [selectedResourceId, setSelectedResourceId] = useState<string | null>(null);
 
-  const handleOpenBookingModal = (deptId?: string, docId?: string) => {
+  const handleOpenBookingModal = (
+    deptId?: string,
+    docId?: string,
+    prefilledNotes?: string
+  ) => {
     setBookingDepartmentId(deptId || null);
     setBookingDoctorId(docId || null);
+    setBookingNotes(prefilledNotes || null);
     setIsBookingModalOpen(true);
   };
 
@@ -91,6 +98,9 @@ export default function HomePage() {
           selectedDepartmentId={selectedDepartmentId}
         />
 
+        {/* 6. Lab Tests & Specialized Diagnostics */}
+        <LabTests onOpenBookingModal={handleOpenBookingModal} />
+
         {/* 6. Patient Resources */}
         <PatientResources onOpenChecklistModal={handleOpenChecklistModal} />
 
@@ -124,6 +134,7 @@ export default function HomePage() {
         onClose={() => setIsBookingModalOpen(false)}
         initialDepartmentId={bookingDepartmentId}
         initialDoctorId={bookingDoctorId}
+        initialNotes={bookingNotes}
       />
 
       <DoctorBioModal

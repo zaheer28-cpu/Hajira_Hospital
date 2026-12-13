@@ -1,6 +1,6 @@
 import React from "react";
 import { Phone, Mail, MapPin, Clock, ShieldCheck, Smartphone, MessageCircle, Activity, Pill } from "lucide-react";
-import { HOSPITAL_INFO } from "@/data/hospitalData";
+import { HOSPITAL_INFO, DEPARTMENTS, LAB_TEST_CATEGORIES } from "@/data/hospitalData";
 import { HajiraLogo } from "@/components/HajiraLogo";
 
 function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
@@ -170,36 +170,25 @@ export function Footer() {
               Our Specialties
             </p>
             <ul className="space-y-1.5 text-xs text-[#4E5E56]">
-              <li>
-                <a href="#care" className="hover:text-[#1C382B] transition-colors">
-                  ENT & Head/Neck Surgery
+              {DEPARTMENTS.map((dept) => (
+                <li key={dept.id}>
+                  <a href={`#dept-${dept.id}`} className="hover:text-[#1C382B] transition-colors">
+                    {dept.title}
+                  </a>
+                </li>
+              ))}
+              <li className="pt-1.5 mt-1.5 border-t border-[#E8E2D6] font-semibold text-[#1C382B]">
+                <a href="#lab-tests" className="hover:underline">
+                  Lab Tests &amp; Diagnostics
                 </a>
               </li>
-              <li>
-                <a href="#care" className="hover:text-[#1C382B] transition-colors">
-                  General & Laparoscopic Surgery
-                </a>
-              </li>
-              <li>
-                <a href="#care" className="hover:text-[#1C382B] transition-colors">
-                  Cardiology & Heart Care
-                </a>
-              </li>
-              <li>
-                <a href="#care" className="hover:text-[#1C382B] transition-colors">
-                  Paediatrics & Child Health
-                </a>
-              </li>
-              <li>
-                <a href="#care" className="hover:text-[#1C382B] transition-colors">
-                  Orthopaedics & Joint Care
-                </a>
-              </li>
-              <li>
-                <a href="#care" className="hover:text-[#1C382B] transition-colors">
-                  Chest & Respiratory Medicine
-                </a>
-              </li>
+              {LAB_TEST_CATEGORIES.map((lab) => (
+                <li key={lab.id}>
+                  <a href={`#${lab.id}`} className="hover:text-[#1C382B] transition-colors">
+                    {lab.title}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

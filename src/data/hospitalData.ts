@@ -22,6 +22,15 @@ export interface Department {
   bulletPoints: string[];
 }
 
+export interface LabTestCategory {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  iconName: string;
+  tests: string[];
+}
+
 export const HOSPITAL_INFO = {
   name: "Hajira Hospital",
   tagline: "Promoting Health and Smiles",
@@ -121,6 +130,17 @@ export const DEPARTMENTS: Department[] = [
     ],
   },
   {
+    id: "emergency-medicine",
+    title: "Emergency Medicine",
+    description: "24×7 acute stabilization, urgent medical evaluation, trauma triage, and rapid emergency care.",
+    iconName: "Ambulance",
+    bulletPoints: [
+      "24×7 critical care & acute medical stabilization",
+      "Urgent fever, cardiac, trauma & respiratory triage",
+      "Immediate adult & emergency clinical assessment",
+    ],
+  },
+  {
     id: "general-medicine",
     title: "Internal & General Medicine",
     description: "Comprehensive adult medical diagnosis, chronic disease care, and preventive health reviews.",
@@ -135,8 +155,8 @@ export const DEPARTMENTS: Department[] = [
 
 export const DOCTORS: Doctor[] = [
   {
-    id: "prof-dr-shafkat-ah-lone",
-    name: "Prof. Dr. Shafkat Ah. Lone",
+    id: "prof-dr-shafkat-ahmad",
+    name: "Prof. (Dr.) Shafkat Ahmad",
     departmentId: "ent-surgery",
     departmentName: "ENT & Head/Neck Surgery",
     tagline: "Head & Neck Surgeon · HOD Department of ENT GMC Baramulla",
@@ -146,37 +166,38 @@ export const DOCTORS: Doctor[] = [
     experience: "20+ years surgical expertise",
     education: "Master of Surgery (ENT), HOD ENT at GMC Baramulla",
     languages: ["Kashmiri", "Urdu", "English", "Hindi"],
-    bio: "Prof. Dr. Shafkat Ah. Lone is a renowned Head & Neck Surgeon and Head of Department of ENT at Government Medical College Baramulla. He brings decades of specialized operative and clinical experience in complex ear, nose, throat, and head-neck conditions.",
+    bio: "Prof. (Dr.) Shafkat Ahmad is a renowned Head & Neck Surgeon and Head of Department of ENT at Government Medical College Baramulla. He brings decades of specialized operative and clinical experience in complex ear, nose, throat, and head-neck conditions.",
     availableDays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
   },
   {
-    id: "Dr. Rafia Aziz",
-    name: "Dr. Rafia Aziz",
-    departmentId: "gynaecology",
-    departmentName: "Gynaecology & Obstetrics",
-    tagline: "Consultant Obstetrician & Gynaecologist · Women’s Health Specialist",
-    image: "",
-    credentials: "MBBS, MS (Obstetrics & Gynaecology)",
-    experience: "10+ yrs experience Specialized in Maternal, Antenatal & Gynaecological Health",
-    education: "MS Obstetrics & Gynaecology",
-    languages: ["Kashmiri", "Urdu", "English"],
-    bio: "Offering compassionate, specialized healthcare for women at every stage of life — from antenatal counseling, pregnancy wellness, and reproductive health to gynaecological screening and menopause support.",
-    availableDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-  },
-  {
-    id: "dr-shakeeb-nabi-lone",
-    name: "Dr. Shakeeb Nabi Lone",
+    id: "dr-shakeeb-nabi",
+    name: "Dr. Shakeeb Nabi",
     departmentId: "general-surgery",
     departmentName: "General & Laparoscopic Surgery",
-    tagline: "Consultant General & Laparoscopic Surgeon · Minimal Access Surgery",
+    tagline: "Minimally Invasive & Colorectal Surgeon",
     image: "",
     credentials: "MBBS, MS, FMAS",
     regdNo: "10544",
-    experience: "10+ yrs experience in Minimal Access Surgery & Digestive Disease",
+    experience: "10+ yrs experience in Minimally Invasive & Colorectal Surgery",
     education: "MS General Surgery, Fellowship Minimal Access Surgery (FMAS)",
     languages: ["Kashmiri", "Urdu", "English"],
-    bio: "Dr. Shakeeb Nabi Lone specializes in advanced laparoscopic (keyhole) procedures and digestive diseases, providing faster patient recovery, minimal scarring, and modern surgical care.",
+    bio: "Dr. Shakeeb Nabi is a Minimally Invasive and Colorectal Surgeon specializing in advanced laparoscopic (keyhole) procedures, colorectal surgery, and digestive diseases, providing faster patient recovery and minimal scarring.",
     availableDays: ["Saturday"],
+  },
+  {
+    id: "dr-abid-wani",
+    name: "Dr. Abid Wani",
+    departmentId: "general-surgery",
+    departmentName: "General & Laparoscopic Surgery",
+    tagline: "Assistant Professor, Department of Surgery · GMC Baramulla",
+    image: "",
+    credentials: "MBBS, MS",
+    regdNo: "1846",
+    experience: "Assistant Professor, GMC Baramulla",
+    education: "MS General Surgery",
+    languages: ["Kashmiri", "Urdu", "English"],
+    bio: "Dr. Abid Wani serves as Assistant Professor in the Department of Surgery at GMC Baramulla, combining active academic teaching with extensive clinical surgical practice, offering modern surgical management and pre-/post-operative care.",
+    availableDays: ["Tuesday", "Thursday", "Friday"],
   },
   {
     id: "dr-mustafa-bashir",
@@ -194,38 +215,22 @@ export const DOCTORS: Doctor[] = [
     availableDays: ["Monday", "Wednesday", "Friday"],
   },
   {
-    id: "prof-dr-suhail-ahmad",
-    name: "Prof. Dr. Suhail Ahmad",
-    departmentId: "paediatrics",
-    departmentName: "Paediatrics & Child Health",
-    tagline: "HOD Department of Paediatric GMC Baramulla",
+    id: "dr-lubna",
+    name: "Dr. Lubna",
+    departmentId: "gynaecology",
+    departmentName: "Gynaecology & Obstetrics",
+    tagline: "Consultant Gynaecologist & Obstetrician · Women’s Health",
     image: "",
-    credentials: "MBBS, MD",
-    regdNo: "1417",
-    experience: "Professor & Head of Paediatrics",
-    education: "MD Paediatrics, HOD Paediatrics at GMC Baramulla",
+    credentials: "Obstetrics & Gynaecology Specialist",
+    experience: "Consultant Gynaecologist & Obstetrician",
+    education: "Specialist in Gynaecology & Obstetrics",
     languages: ["Kashmiri", "Urdu", "English"],
-    bio: "Leading pediatric care across the region, Prof. Dr. Suhail Ahmad provides attentive, empathetic consultations for children of all ages, from critical newborn guidance to adolescent growth.",
-    availableDays: ["Monday", "Tuesday", "Thursday", "Saturday"],
+    bio: "Dr. Lubna provides compassionate, specialized healthcare for women at every stage of life — from antenatal counseling, pregnancy care, and maternal wellness to gynaecological screening and reproductive health.",
+    availableDays: ["Confirm OPD schedule via WhatsApp / Reception"],
   },
   {
-    id: "dr-lubna-rashid",
-    name: "Dr. Lubna Rashid",
-    departmentId: "general-surgery",
-    departmentName: "General Surgery",
-    tagline: "Senior Consultant General Surgeon (From SMHS) · J&K Health Services",
-    image: "",
-    credentials: "MBBS, MS",
-    regdNo: "6186",
-    experience: "Senior Consultant, SMHS & J&K Health Services",
-    education: "MS General Surgery (SMHS Hospital)",
-    languages: ["Kashmiri", "Urdu", "English"],
-    bio: "Dr. Lubna Rashid is an experienced Senior Consultant General Surgeon from SMHS Hospital, with extensive clinical expertise across comprehensive elective and emergency surgical care.",
-    availableDays: ["Monday", "Wednesday", "Friday"],
-  },
-  {
-    id: "dr-azhar",
-    name: "Dr. Azhar",
+    id: "dr-azhar-geelani",
+    name: "Dr. Azhar Geelani",
     departmentId: "orthopaedics",
     departmentName: "Orthopaedics & Joint Care",
     tagline: "Orthopaedic Specialist · Bone & Joint Care",
@@ -235,8 +240,22 @@ export const DOCTORS: Doctor[] = [
     experience: "Specialist Orthopaedic Surgeon",
     education: "Master of Surgery in Orthopaedics",
     languages: ["Kashmiri", "Urdu", "English"],
-    bio: "Dr. Azhar treats bone fractures, chronic joint aches, arthritis, tendon injuries, and spinal discomfort, focusing on restoring comfortable mobility and joint health.",
+    bio: "Dr. Azhar Geelani treats bone fractures, chronic joint aches, arthritis, tendon injuries, and spinal discomfort, focusing on restoring comfortable mobility and joint health.",
     availableDays: ["Tuesday", "Thursday", "Saturday"],
+  },
+  {
+    id: "dr-salim-chasti",
+    name: "Dr. Salim Chasti",
+    departmentId: "paediatrics",
+    departmentName: "Paediatrics & Child Health",
+    tagline: "Consultant Paediatrician · Child Health Specialist",
+    image: "",
+    credentials: "Paediatrics & Child Health Specialist",
+    experience: "Consultant Paediatrician",
+    education: "Specialist in Paediatrics & Child Health",
+    languages: ["Kashmiri", "Urdu", "English"],
+    bio: "Dr. Salim Chasti provides attentive, compassionate consultations for infants, growing children, and adolescents — covering childhood wellness, developmental guidance, acute paediatric infections, and respiratory care.",
+    availableDays: ["Confirm OPD schedule via WhatsApp / Reception"],
   },
   {
     id: "dr-shahid-majid",
@@ -254,38 +273,25 @@ export const DOCTORS: Doctor[] = [
     availableDays: ["Monday", "Wednesday", "Saturday"],
   },
   {
-    id: "dr-aabid-hussain-wani",
-    name: "Dr. Aabid Hussain Wani",
-    departmentId: "general-surgery",
-    departmentName: "General Surgery",
-    tagline: "Assistant Prof. Department of General Surgery GMC Baramulla",
-    image: "",
-    credentials: "MBBS, MS",
-    regdNo: "1846",
-    experience: "Assistant Professor, GMC Baramulla",
-    education: "MS General Surgery",
-    languages: ["Kashmiri", "Urdu", "English"],
-    bio: "Dr. Aabid Hussain Wani combines active academic teaching at GMC Baramulla with extensive clinical surgical practice, offering modern surgical management and pre-/post-operative care.",
-    availableDays: ["Tuesday", "Thursday", "Friday"],
-  },
-  {
     id: "dr-javid-monga",
     name: "Dr. Javid Monga",
-    departmentId: "general-medicine",
-    departmentName: "Internal Medicine",
-    tagline: "Ex. Physician Taif Saudi Arabia & Ex. Sr. Resident Medicines GMC Baramulla",
+    departmentId: "emergency-medicine",
+    departmentName: "Emergency Medicine",
+    tagline: "Emergency Medicine Specialist · Ex. Physician Taif Saudi Arabia & Ex. Sr. Resident Medicines GMC Baramulla",
     image: "",
-    credentials: "Physician & Internal Medicine Specialist",
+    credentials: "Emergency & Internal Medicine Specialist",
     experience: "International & Senior Residency Clinical Practice",
     education: "Ex. Senior Resident GMC Baramulla, Ex. Physician Taif (KSA)",
     languages: ["Kashmiri", "Urdu", "Arabic", "English"],
-    bio: "With valuable international clinical experience in Taif, Saudi Arabia, and senior residency at GMC Baramulla, Dr. Javid Monga provides comprehensive internal medicine consultations and chronic disease management.",
+    bio: "With valuable international clinical experience in Taif, Saudi Arabia, and senior residency at GMC Baramulla, Dr. Javid Monga leads Emergency Medicine care, urgent stabilization, and comprehensive acute medical management.",
     availableDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Saturday"],
   },
 ];
 
 export function getDoctorInitials(name: string): string {
-  const clean = name.replace(/^(Prof\.|Dr\.|Ah\.|Mr\.|Mrs\.|Ms\.)\s*/gi, "").trim();
+  const clean = name
+    .replace(/^(?:(?:Prof\.?|\(Dr\.?\)|Dr\.?|Mr\.?|Mrs\.?|Ms\.?)\s*)+/gi, "")
+    .trim();
   const parts = clean.split(/\s+/).filter(Boolean);
   if (parts.length >= 2) {
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
@@ -326,6 +332,43 @@ export function createWhatsAppAppointmentUrl(details: {
   const targetNumber = cleanPhone.startsWith("91") && cleanPhone.length > 10 ? cleanPhone : `91${cleanPhone}`;
   return `https://wa.me/${targetNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
+
+export const LAB_TEST_CATEGORIES: LabTestCategory[] = [
+  {
+    id: "lab-audiology",
+    title: "Audiological Services",
+    subtitle: "Hearing, Balance & Evoked Potential Diagnostics",
+    description:
+      "Comprehensive diagnostic hearing evaluations, middle-ear testing, vestibular rehabilitation, hearing aid fittings, and auditory evoked potential tests.",
+    iconName: "Ear",
+    tests: [
+      "Pure tone audiometry (PTA)",
+      "Speech Audiometry (SRT, SDT)",
+      "Special tests (SISI, TDT, ABLB)",
+      "Tympanometry",
+      "Hearing Aid Trial and Fitting",
+      "Cochlear implant Rehabilitation",
+      "Vestibular Assessment and Rehabilitation",
+      "Auditory Evoked Potential Tests (ABR, ASSR)",
+    ],
+  },
+  {
+    id: "lab-speech-therapy",
+    title: "Speech and Language Therapy",
+    subtitle: "Communication, Voice & Swallowing Rehabilitation",
+    description:
+      "Targeted speech, language, voice, and swallowing (dysphagia) evaluations and rehabilitation therapy for children and adults.",
+    iconName: "Speech",
+    tests: [
+      "Delayed speech and language development",
+      "Stroke (Aphasia and dysarthria)",
+      "Stuttering and cluttering",
+      "Vocal cord paralysis",
+      "Misarticulation",
+      "Dysphagia",
+    ],
+  },
+];
 
 export const PATIENT_RESOURCES = [
   {

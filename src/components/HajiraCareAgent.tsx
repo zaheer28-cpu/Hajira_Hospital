@@ -9,6 +9,9 @@ import {
 } from "lucide-react";
 import {
   HOSPITAL_INFO,
+  DEPARTMENTS,
+  DOCTORS,
+  LAB_TEST_CATEGORIES,
 } from "@/data/hospitalData";
 import { HajiraLogo } from "@/components/HajiraLogo";
 
@@ -64,9 +67,14 @@ export function HajiraCareAgent({
         targetId: "doctors",
       },
       {
-        label: "🩺 Explore All 8 Specialties",
+        label: `🩺 Explore All ${DEPARTMENTS.length} Specialties`,
         type: "scroll",
         targetId: "care",
+      },
+      {
+        label: "🔬 Lab Tests & Audiology",
+        type: "scroll",
+        targetId: "lab-tests",
       },
       {
         label: "💬 WhatsApp Desk (+91 6005090515)",
@@ -178,11 +186,74 @@ export function HajiraCareAgent({
       };
     }
 
+    // 1B. LAB TESTS, AUDIOLOGICAL SERVICES & SPEECH THERAPY
+    if (
+      q.includes("lab") ||
+      q.includes("audiolog") ||
+      q.includes("audiometry") ||
+      q.includes("pta") ||
+      q.includes("srt") ||
+      q.includes("sdt") ||
+      q.includes("sisi") ||
+      q.includes("tdt") ||
+      q.includes("ablb") ||
+      q.includes("tympanometry") ||
+      q.includes("hearing aid") ||
+      q.includes("cochlear") ||
+      q.includes("vestibular") ||
+      q.includes("abr") ||
+      q.includes("assr") ||
+      q.includes("evoked potential") ||
+      q.includes("speech") ||
+      q.includes("language therapy") ||
+      q.includes("stuttering") ||
+      q.includes("cluttering") ||
+      q.includes("aphasia") ||
+      q.includes("dysarthria") ||
+      q.includes("dysphagia") ||
+      q.includes("misarticulation") ||
+      q.includes("vocal cord") ||
+      q.includes("swallowing") ||
+      q.includes("delayed speech")
+    ) {
+      const audiology = LAB_TEST_CATEGORIES[0];
+      const speech = LAB_TEST_CATEGORIES[1];
+      return {
+        response: `**Lab Tests & Specialized Diagnostics at Hajira Hospital**:\n\n**1. ${audiology.title}**:\n${audiology.tests.map((t) => `• ${t}`).join("\n")}\n\n**2. ${speech.title}**:\n${speech.tests.map((t) => `• ${t}`).join("\n")}\n\nCoordinated closely with our ENT & Medical Faculty. You can select tests on the page or book an evaluation directly.`,
+        actions: [
+          {
+            label: "🔬 Book Audiological Test",
+            type: "book-modal",
+            departmentId: "lab-audiology",
+          },
+          {
+            label: "🗣️ Book Speech & Language Therapy",
+            type: "book-modal",
+            departmentId: "lab-speech-therapy",
+          },
+          {
+            label: "🔍 View Lab Tests Section",
+            type: "scroll",
+            targetId: "lab-tests",
+          },
+          {
+            label: "💬 Enquire via WhatsApp",
+            type: "whatsapp",
+            url: `https://wa.me/91${HOSPITAL_INFO.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Hajira Hospital, I would like to enquire about Lab Tests (Audiological Services / Speech & Language Therapy).")}`,
+          },
+        ],
+      };
+    }
+
     // 2. GYNAECOLOGY & OBSTETRICS
     if (
       q.includes("gynec") ||
       q.includes("gynaec") ||
+      q.includes("gym/ obs") ||
+      q.includes("gyn/ obs") ||
       q.includes("obsteric") ||
+      q.includes("obstetric") ||
+      q.includes("lubna") ||
       q.includes("pregnant") ||
       q.includes("pregnancy") ||
       q.includes("baby delivery") ||
@@ -194,17 +265,18 @@ export function HajiraCareAgent({
       q.includes("antenatal")
     ) {
       return {
-        response: `**Gynaecology & Obstetrics Care at Hajira Hospital**:\n\nOur department offers comprehensive and compassionate women's healthcare, led by our **Consultant Gynaecologist & Obstetrician (MBBS, MS Obstetrics & Gynaecology)**.\n\n**Services Provided**:\n• Antenatal, prenatal & post-natal maternal health\n• Routine and high-risk pregnancy wellness\n• Gynaecological screening, pelvic health & pelvic ultrasounds\n• Adolescent reproductive health & hormonal wellness\n\n**OPD Days**: Monday through Saturday.`,
+        response: `**Gynaecology & Obstetrics Care at Hajira Hospital**:\n\nLed by **Dr. Lubna** (Consultant Gynaecologist & Obstetrician).\n\n**Services Provided**:\n• Antenatal, prenatal & post-natal maternal health\n• Routine and high-risk pregnancy wellness\n• Gynaecological screening, pelvic health & ultrasounds\n• Adolescent reproductive health & hormonal wellness\n\nPlease confirm OPD timings via our WhatsApp desk before your visit.`,
         actions: [
           {
-            label: "📅 Book Gynaecology Visit",
+            label: "📅 Book with Dr. Lubna",
             type: "book-modal",
             departmentId: "gynaecology",
+            doctorId: "dr-lubna",
           },
           {
             label: "💬 Enquire via WhatsApp",
             type: "whatsapp",
-            url: `https://wa.me/91${HOSPITAL_INFO.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Hajira Hospital, I want to book an appointment for Gynaecology & Obstetrics.")}`,
+            url: `https://wa.me/91${HOSPITAL_INFO.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Hajira Hospital, I want to book an appointment with Dr. Lubna (Gynaecology & Obstetrics).")}`,
           },
           {
             label: "🔍 View Gynaecology on Page",
@@ -215,7 +287,7 @@ export function HajiraCareAgent({
       };
     }
 
-    // 3. ENT & HEAD/NECK SURGERY / DR. SHAFKAT LONE
+    // 3. ENT & HEAD/NECK SURGERY / PROF. (DR.) SHAFKAT AHMAD
     if (
       q.includes("ent") ||
       q.includes("ear") ||
@@ -228,18 +300,18 @@ export function HajiraCareAgent({
       q.includes("head and neck")
     ) {
       return {
-        response: `**ENT & Head/Neck Surgery Department**:\n\nLed by **Prof. Dr. Shafkat Ah. Lone** (MBBS, MS ENT, Regd No. 4587):\n• **Position**: Head of Department of ENT at Government Medical College (GMC) Baramulla\n• **Experience**: 20+ years of premier surgical and clinical expertise\n• **Treatments**: Complex ear microsurgery, hearing restoration, nasal airway & sinus procedures, and head & neck surgical evaluations.\n• **OPD Days**: Monday, Wednesday, Friday.`,
+        response: `**ENT & Head/Neck Surgery Department**:\n\nLed by **Prof. (Dr.) Shafkat Ahmad** (MBBS, MS ENT, Regd No. 4587):\n• **Position**: Head of Department of ENT at Government Medical College (GMC) Baramulla\n• **Experience**: 20+ years of premier surgical and clinical expertise\n• **Treatments**: Complex ear microsurgery, hearing restoration, nasal airway & sinus procedures, and head & neck surgical evaluations.\n• **OPD Days**: Monday through Sunday.`,
         actions: [
           {
-            label: "📅 Book with Prof. Dr. Shafkat Lone",
+            label: "📅 Book with Prof. (Dr.) Shafkat Ahmad",
             type: "book-modal",
             departmentId: "ent-surgery",
-            doctorId: "prof-dr-shafkat-ah-lone",
+            doctorId: "prof-dr-shafkat-ahmad",
           },
           {
             label: "💬 WhatsApp Booking for ENT",
             type: "whatsapp",
-            url: `https://wa.me/91${HOSPITAL_INFO.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Hajira Hospital, I would like to consult Prof. Dr. Shafkat Ah. Lone (ENT).")}`,
+            url: `https://wa.me/91${HOSPITAL_INFO.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Hajira Hospital, I would like to consult Prof. (Dr.) Shafkat Ahmad (ENT).")}`,
           },
           {
             label: "🔍 View ENT Department",
@@ -250,20 +322,22 @@ export function HajiraCareAgent({
       };
     }
 
-    // 4. GENERAL & LAPAROSCOPIC SURGERY / DR. SHAKEEB / DR. LUBNA / DR. AABID
+    // 4. GENERAL & LAPAROSCOPIC SURGERY / DR. SHAKEEB NABI / DR. ABID WANI
     if (
       q.includes("laparoscop") ||
+      q.includes("colorectal") ||
+      q.includes("minimally invasive") ||
       q.includes("surgery") ||
       q.includes("surgeon") ||
       q.includes("gallbladder") ||
       q.includes("hernia") ||
       q.includes("appendix") ||
       q.includes("shakeeb") ||
-      q.includes("lubna") ||
+      q.includes("abid") ||
       q.includes("aabid")
     ) {
       return {
-        response: `**General & Laparoscopic Surgery Team**:\n\n• **Dr. Shakeeb Nabi Lone** (MBBS, MS, FMAS): Fellowship in Minimal Access Surgery. Expert in advanced keyhole (laparoscopic) gallbladder, hernia, and day-care digestive procedures (Tue, Thu, Sat).\n• **Dr. Lubna Rashid** (MBBS, MS): Senior Consultant General Surgeon from SMHS Hospital & J&K Health Services (Mon, Wed, Fri).\n• **Dr. Aabid Hussain Wani** (MBBS, MS): Assistant Professor, Department of Surgery GMC Baramulla (Tue, Thu, Fri).\n\nWe provide rapid recovery, day-care surgical packages, and minimal surgical scarring.`,
+        response: `**General & Laparoscopic Surgery Team**:\n\n• **Dr. Shakeeb Nabi** (MBBS, MS, FMAS): Minimally Invasive & Colorectal Surgeon. Expert in advanced keyhole (laparoscopic) gallbladder, colorectal, hernia, and day-care digestive procedures (Available Saturdays).\n• **Dr. Abid Wani** (MBBS, MS): Assistant Professor, Department of Surgery, GMC Baramulla (Available Tue, Thu, Fri).\n\nWe provide rapid recovery, minimally invasive surgical procedures, and attentive post-operative care.`,
         actions: [
           {
             label: "📅 Book Surgical Consultation",
@@ -318,30 +392,31 @@ export function HajiraCareAgent({
       };
     }
 
-    // 6. PAEDIATRICS / CHILD HEALTH / PROF. SUHAIL AHMAD
+    // 6. PAEDIATRICS / CHILD HEALTH / DR. SALIM CHASTI
     if (
       q.includes("child") ||
       q.includes("pediatric") ||
       q.includes("paediatric") ||
       q.includes("baby") ||
       q.includes("infant") ||
-      q.includes("suhail") ||
+      q.includes("salim") ||
+      q.includes("chasti") ||
       q.includes("newborn") ||
       q.includes("kids")
     ) {
       return {
-        response: `**Paediatrics & Child Health Department**:\n\nLed by **Prof. Dr. Suhail Ahmad** (MBBS, MD Paediatrics, Regd No. 1417):\n• **Position**: Professor & Head of Department of Paediatrics at GMC Baramulla\n• **Scope**: Compassionate, unhurried consultations for infants, toddlers, growing children, and adolescents.\n• **Services**: Well-child visits, developmental checks, childhood asthma, acute infections, and newborn care.\n• **OPD Days**: Monday, Tuesday, Thursday, Saturday.`,
+        response: `**Paediatrics & Child Health Department**:\n\nLed by **Dr. Salim Chasti** (Consultant Paediatrician):\n• **Scope**: Compassionate, unhurried consultations for infants, toddlers, growing children, and adolescents.\n• **Services**: Well-child visits, developmental guidance, childhood asthma, acute infections, and newborn care.\n\nPlease confirm OPD timings via our WhatsApp desk before your visit.`,
         actions: [
           {
-            label: "📅 Book Pediatric Consultation",
+            label: "📅 Book with Dr. Salim Chasti",
             type: "book-modal",
             departmentId: "paediatrics",
-            doctorId: "prof-dr-suhail-ahmad",
+            doctorId: "dr-salim-chasti",
           },
           {
             label: "💬 WhatsApp Child Care Desk",
             type: "whatsapp",
-            url: `https://wa.me/91${HOSPITAL_INFO.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Hajira Hospital, I want to book an appointment with Prof. Dr. Suhail Ahmad (Paediatrics).")}`,
+            url: `https://wa.me/91${HOSPITAL_INFO.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Hajira Hospital, I want to book an appointment with Dr. Salim Chasti (Paediatrics).")}`,
           },
           {
             label: "🔍 View Paediatrics on Page",
@@ -352,7 +427,7 @@ export function HajiraCareAgent({
       };
     }
 
-    // 7. ORTHOPAEDICS / DR. AZHAR / BONES & JOINTS
+    // 7. ORTHOPAEDICS / DR. AZHAR GEELANI / BONES & JOINTS
     if (
       q.includes("ortho") ||
       q.includes("bone") ||
@@ -360,23 +435,24 @@ export function HajiraCareAgent({
       q.includes("knee") ||
       q.includes("fracture") ||
       q.includes("azhar") ||
+      q.includes("geelani") ||
       q.includes("arthritis") ||
       q.includes("spine") ||
       q.includes("back pain")
     ) {
       return {
-        response: `**Orthopaedics & Joint Care Department**:\n\nLed by **Dr. Azhar** (MS Orthopaedics, Regd No. 13228):\n• **Scope**: Specialist treatment for fractures, knee & shoulder arthritis, spinal aches, tendon injuries, and sports trauma.\n• **Care Approach**: Focus on restoring comfortable mobility, joint health preservation, and post-injury rehabilitation.\n• **OPD Days**: Tuesday, Thursday, Saturday.`,
+        response: `**Orthopaedics & Joint Care Department**:\n\nLed by **Dr. Azhar Geelani** (MS Orthopaedics, Regd No. 13228):\n• **Scope**: Specialist treatment for fractures, knee & shoulder arthritis, spinal aches, tendon injuries, and sports trauma.\n• **Care Approach**: Focus on restoring comfortable mobility, joint health preservation, and post-injury rehabilitation.\n• **OPD Days**: Tuesday, Thursday, Saturday.`,
         actions: [
           {
-            label: "📅 Book with Dr. Azhar",
+            label: "📅 Book with Dr. Azhar Geelani",
             type: "book-modal",
             departmentId: "orthopaedics",
-            doctorId: "dr-azhar",
+            doctorId: "dr-azhar-geelani",
           },
           {
             label: "💬 WhatsApp Orthopaedic Desk",
             type: "whatsapp",
-            url: `https://wa.me/91${HOSPITAL_INFO.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Hajira Hospital, I would like to book with Dr. Azhar (Orthopaedics).")}`,
+            url: `https://wa.me/91${HOSPITAL_INFO.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Hajira Hospital, I would like to book with Dr. Azhar Geelani (Orthopaedics).")}`,
           },
           {
             label: "🔍 View Orthopaedics on Page",
@@ -422,11 +498,16 @@ export function HajiraCareAgent({
       };
     }
 
-    // 9. INTERNAL MEDICINE / DR. JAVID MONGA
+    // 9. EMERGENCY MEDICINE & INTERNAL MEDICINE / DR. JAVID MONGA
     if (
+      q.includes("emergency") ||
+      q.includes("urgent") ||
+      q.includes("trauma") ||
+      q.includes("critical") ||
+      q.includes("javid") ||
+      q.includes("monga") ||
       q.includes("medicine") ||
       q.includes("physician") ||
-      q.includes("monga") ||
       q.includes("diabetes") ||
       q.includes("sugar") ||
       q.includes("fever") ||
@@ -434,23 +515,23 @@ export function HajiraCareAgent({
       q.includes("general checkup")
     ) {
       return {
-        response: `**Internal & General Medicine**:\n\nLed by **Dr. Javid Monga** (Internal Medicine Specialist):\n• **Background**: Ex-Physician Taif Saudi Arabia & Ex-Senior Resident Medicines GMC Baramulla.\n• **Scope**: Comprehensive adult medical diagnosis, diabetes and metabolic disease balance, viral illness & fever care, and routine full-body checkups.\n• **OPD Days**: Monday, Tuesday, Wednesday, Thursday, Saturday.`,
+        response: `**Emergency Medicine & Acute Care**:\n\nLed by **Dr. Javid Monga** (Emergency & Internal Medicine Specialist):\n• **Background**: Ex-Physician Taif Saudi Arabia & Ex-Senior Resident Medicines GMC Baramulla.\n• **Scope**: 24×7 critical care stabilization, urgent medical evaluation, acute trauma triage, diabetes & metabolic balance, and fever/infection management.\n• **Support**: Backed by our **24×7 Critical Care** unit & **24×7 In-House Pharmacy**.`,
         actions: [
           {
             label: "📅 Book with Dr. Javid Monga",
             type: "book-modal",
-            departmentId: "general-medicine",
+            departmentId: "emergency-medicine",
             doctorId: "dr-javid-monga",
           },
           {
-            label: "💬 WhatsApp Medicine Desk",
+            label: "💬 WhatsApp Emergency / Medicine Desk",
             type: "whatsapp",
-            url: `https://wa.me/91${HOSPITAL_INFO.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Hajira Hospital, I want to consult Dr. Javid Monga (Internal Medicine).")}`,
+            url: `https://wa.me/91${HOSPITAL_INFO.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Hello Hajira Hospital, I want to consult Dr. Javid Monga (Emergency Medicine).")}`,
           },
           {
-            label: "🔍 View Internal Medicine",
+            label: "🔍 View Emergency Medicine",
             type: "select-dept",
-            departmentId: "general-medicine",
+            departmentId: "emergency-medicine",
           },
         ],
       };
@@ -463,8 +544,12 @@ export function HajiraCareAgent({
       q.includes("specialist") ||
       q.includes("who is available")
     ) {
+      const doctorListText = DOCTORS.map(
+        (d, idx) => `${idx + 1}. **${d.name}** – ${d.departmentName} (${d.tagline})`
+      ).join("\n");
+
       return {
-        response: `**Hajira Hospital Senior Medical Faculty**:\n\n1. **Prof. Dr. Shafkat Ah. Lone** – Head & Neck Surgeon, HOD ENT GMC Baramulla\n2. **Dr. Shakeeb Nabi Lone** – Consultant Minimal Access & Laparoscopic Surgeon\n3. **Consultant Gynaecologist & Obstetrician** – Women's Health & Maternal Care\n4. **Dr. Mustafa Bashir** – Interventional Cardiologist, Asst. Prof GMC Baramulla\n5. **Prof. Dr. Suhail Ahmad** – HOD Department of Paediatrics GMC Baramulla\n6. **Dr. Lubna Rashid** – Senior Consultant General Surgeon (SMHS)\n7. **Dr. Azhar** – Orthopaedic Specialist & Joint Care\n8. **Dr. Shahid Majid** – Pulmonologist, Member American Thoracic Society\n9. **Dr. Aabid Hussain Wani** – Asst. Prof General Surgery GMC Baramulla\n10. **Dr. Javid Monga** – Internal Medicine (Ex. Physician Taif KSA)`,
+        response: `**Hajira Hospital Senior Medical Faculty (${DOCTORS.length} Specialists)**:\n\n${doctorListText}`,
         actions: [
           {
             label: "👨‍⚕️ View Doctor Directory on Page",
@@ -564,11 +649,16 @@ export function HajiraCareAgent({
 
     // 14. DEFAULT COURTEOUS RESPONSE
     return {
-      response: `Thank you for your question! At Hajira Hospital (Kanispora – Baramulla), we are committed to **"Promoting Health and Smiles"** with compassionate, unhurried care.\n\nHere is how I can guide you right now:\n\n• **Specialties**: We cover Gynaecology, ENT & Head/Neck Surgery, Laparoscopic Surgery, Cardiology, Paediatrics, Orthopaedics, Pulmonology, and Internal Medicine.\n• **Appointments**: All bookings float directly to WhatsApp (**+91 6005090515**) for confirmation.\n• **Contact Desk**: Landline 01952-452973 · Hours: Mon–Sun 8am–8pm (24x7 Pharmacy).\n\nWhat would you like to explore next?`,
+      response: `Thank you for your question! At Hajira Hospital (Kanispora – Baramulla), we are committed to **"Promoting Health and Smiles"** with compassionate, unhurried care.\n\nHere is how I can guide you right now:\n\n• **Specialties**: We cover ${DEPARTMENTS.map((d) => d.title).join(", ")}.\n• **Lab Tests & Diagnostics**: ${LAB_TEST_CATEGORIES.map((l) => l.title).join(" & ")}.\n• **Appointments**: All bookings float directly to WhatsApp (**+91 6005090515**) for confirmation.\n• **Contact Desk**: Landline 01952-452973 · Hours: Mon–Sun 8am–8pm (24x7 Pharmacy & Critical Care).\n\nWhat would you like to explore next?`,
       actions: [
         {
           label: "📅 Book an Appointment",
           type: "book-modal",
+        },
+        {
+          label: "🔬 Lab Tests & Diagnostics",
+          type: "scroll",
+          targetId: "lab-tests",
         },
         {
           label: "👨‍⚕️ Meet Doctors",
@@ -626,6 +716,7 @@ export function HajiraCareAgent({
 
   const quickPromptChips = [
     "📅 Book an appointment",
+    "🔬 Lab tests, Audiology & Speech therapy",
     "🩺 What departments do you offer?",
     "👨‍⚕️ Meet senior doctors",
     "⏰ Hospital hours & location",

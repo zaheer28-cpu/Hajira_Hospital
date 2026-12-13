@@ -15,6 +15,7 @@ import {
 import {
   DEPARTMENTS,
   DOCTORS,
+  LAB_TEST_CATEGORIES,
   HOSPITAL_INFO,
   createWhatsAppAppointmentUrl,
 } from "@/data/hospitalData";
@@ -24,6 +25,7 @@ interface BookingModalProps {
   onClose: () => void;
   initialDepartmentId?: string | null;
   initialDoctorId?: string | null;
+  initialNotes?: string | null;
 }
 
 export function BookingModal({
@@ -31,6 +33,7 @@ export function BookingModal({
   onClose,
   initialDepartmentId,
   initialDoctorId,
+  initialNotes,
 }: BookingModalProps) {
   const [step, setStep] = useState<number>(1);
   const [departmentId, setDepartmentId] = useState<string>(
@@ -42,13 +45,25 @@ export function BookingModal({
   const [fullName, setFullName] = useState<string>("");
   const [phoneNumber, setPhoneNumber] = useState<string>("");
   const [email, setEmail] = useState<string>("");
-  const [visitNotes, setVisitNotes] = useState<string>("");
+  const [visitNotes, setVisitNotes] = useState<string>(initialNotes || "");
   const [bookingRef, setBookingRef] = useState<string>("");
   const [whatsappUrl, setWhatsappUrl] = useState<string>("");
 
-  // Sync state when props change (idiomatic React 19 render-time adjustment)
+  // Sync state when modal opens or props change (idiomatic React 19 render-time adjustment)
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
   const [prevDeptProp, setPrevDeptProp] = useState(initialDepartmentId);
   const [prevDoctorProp, setPrevDoctorProp] = useState(initialDoctorId);
+  const [prevNotesProp, setPrevNotesProp] = useState(initialNotes);
+
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
+    if (isOpen) {
+      setStep(1);
+      if (initialDepartmentId) setDepartmentId(initialDepartmentId);
+      setDoctorId(initialDoctorId || "any");
+      setVisitNotes(initialNotes || "");
+    }
+  }
 
   if (initialDepartmentId !== prevDeptProp) {
     setPrevDeptProp(initialDepartmentId);
@@ -64,6 +79,11 @@ export function BookingModal({
     }
   }
 
+  if (initialNotes !== prevNotesProp) {
+    setPrevNotesProp(initialNotes);
+    setVisitNotes(initialNotes || "");
+  }
+
   // Close on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -77,10 +97,24 @@ export function BookingModal({
 
   if (!isOpen) return null;
 
-  const currentDept = DEPARTMENTS.find((d) => d.id === departmentId) || DEPARTMENTS[0];
-  const availableDoctors = DOCTORS.filter(
-    (doc) => doc.departmentId === departmentId || departmentId === "general-consult"
-  );
+  const matchedDept = DEPARTMENTS.find((d) => d.id === departmentId);
+  const matchedLab = LAB_TEST_CATEGORIES.find((l) => l.id === departmentId);
+  const currentDept = matchedDept
+    ? matchedDept
+    : matchedLab
+    ? { id: matchedLab.id, title: `Lab Tests · ${matchedLab.title}` }
+    : {
+        id: "general-consult",
+        title:
+          departmentId === "general-consult"
+            ? "General Consultation (Help me choose)"
+            : DEPARTMENTS[0].title,
+      };
+  const availableDoctors = matchedLab
+    ? DOCTORS.filter((doc) => doc.departmentId === "ent-surgery")
+    : DOCTORS.filter(
+        (doc) => doc.departmentId === departmentId || departmentId === "general-consult"
+      );
   const chosenDoctor = DOCTORS.find((doc) => doc.id === doctorId);
 
   const handleNextStep = () => {
@@ -219,7 +253,32 @@ export function BookingModal({
 
               <div>
                 <label className="block text-xs uppercase tracking-wider font-semibold text-[#55635B] mb-2">
-                  Doctor Preference
+                  Or Book Lab Tests &amp; Diagnostics
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {LAB_TEST_CATEGORIES.map((lab) => (
+                    <button
+                      type="button"
+                      key={lab.id}
+                      onClick={() => {
+                        setDepartmentId(lab.id);
+                        setDoctorId("any");
+                      }}
+                      className={`text-left p-3 rounded-xl border text-xs font-medium transition-all duration-200 active:scale-[0.98] ${
+                        departmentId === lab.id
+                          ? "bg-[#1C382B] text-white border-[#1C382B] shadow-xs"
+                          : "bg-white text-[#18231E] border-[#E2DCD1] hover:border-[#1C382B]/60"
+                      }`}
+                    >
+                      Lab · {lab.title}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs uppercase tracking-wider font-semibold text-[#55635B] mb-2">
+                  {matchedLab ? "Lab & Specialist Coordination" : "Doctor Preference"}
                 </label>
                 <div className="space-y-2">
                   <label className="flex items-center gap-3 p-3 rounded-xl border border-[#E2DCD1] bg-white cursor-pointer hover:border-[#1C382B]/40 transition-colors">
@@ -232,7 +291,9 @@ export function BookingModal({
                       className="accent-[#1C382B]"
                     />
                     <span className="text-xs font-medium text-[#18231E]">
-                      First available specialist in {currentDept.title}
+                      {matchedLab
+                        ? `Lab & Diagnostics Desk (${matchedLab.title})`
+                        : `First available specialist in ${currentDept.title}`}
                     </span>
                   </label>
 

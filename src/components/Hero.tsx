@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ArrowUpRight, MessageSquareHeart, Compass, ChevronDown } from "lucide-react";
-import { DEPARTMENTS } from "@/data/hospitalData";
+import { DEPARTMENTS, LAB_TEST_CATEGORIES } from "@/data/hospitalData";
 
 interface HeroProps {
   onOpenBookingModal: (departmentId?: string) => void;
@@ -86,10 +86,18 @@ export function Hero({ onOpenBookingModal, onSelectDepartment }: HeroProps) {
                   className="w-full appearance-none bg-[#FAF8F5] border border-[#D5CEC2] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#18231E] focus:outline-hidden focus:ring-2 focus:ring-[#1C382B] cursor-pointer"
                 >
                   <option value="">Select a department or section to jump...</option>
-                  <optgroup label="🩺 Specialized Departments (8)">
+                  <optgroup label={`🩺 Specialized Departments (${DEPARTMENTS.length})`}>
                     {DEPARTMENTS.map((dept) => (
                       <option key={dept.id} value={`dept-${dept.id}`}>
                         {dept.title}
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="🔬 Lab Tests &amp; Diagnostics">
+                    <option value="lab-tests">All Lab Tests &amp; Diagnostics</option>
+                    {LAB_TEST_CATEGORIES.map((lab) => (
+                      <option key={lab.id} value={lab.id}>
+                        Lab · {lab.title}
                       </option>
                     ))}
                   </optgroup>
@@ -138,6 +146,20 @@ export function Hero({ onOpenBookingModal, onSelectDepartment }: HeroProps) {
                   className="text-[11px] bg-[#FAF8F5] hover:bg-[#1C382B] hover:text-white border border-[#DDD6C9] px-2.5 py-0.5 rounded-full transition-colors font-medium text-[#2C3B32] cursor-pointer"
                 >
                   Laparoscopy
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleJump("dept-emergency-medicine")}
+                  className="text-[11px] bg-[#FAF8F5] hover:bg-[#1C382B] hover:text-white border border-[#DDD6C9] px-2.5 py-0.5 rounded-full transition-colors font-medium text-[#2C3B32] cursor-pointer"
+                >
+                  Emergency
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleJump("lab-tests")}
+                  className="text-[11px] bg-[#FAF8F5] hover:bg-[#1C382B] hover:text-white border border-[#DDD6C9] px-2.5 py-0.5 rounded-full transition-colors font-medium text-[#2C3B32] cursor-pointer"
+                >
+                  Lab Tests
                 </button>
                 <button
                   type="button"
